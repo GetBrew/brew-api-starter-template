@@ -1,16 +1,11 @@
 import Link from 'next/link'
+import { getAdminOverview, pageCount } from '@/lib/admin-overview'
 import { getBrewClient } from '@/lib/brew'
 
 export const dynamic = 'force-dynamic'
 
 export default async function AdminPage() {
-  const brew = getBrewClient()
-  const [domains, emails, count, audiences] = await Promise.all([
-    brew.domains.list(),
-    brew.emails.list(),
-    brew.contacts.count(),
-    brew.audiences.list(),
-  ])
+  const { domains, emails, count, audiences } = await getAdminOverview(getBrewClient())
 
   return (
     <main className="min-h-screen bg-zinc-50 px-6 py-10 dark:bg-zinc-950">
@@ -29,13 +24,19 @@ export default async function AdminPage() {
 
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <StatCard label="Total contacts" value={count.toLocaleString()} />
-          <StatCard label="Domains" value={domains.data.length.toString()} />
-          <StatCard label="Emails" value={emails.data.length.toString()} />
+          <StatCard label="Sendable marketing domains" value={pageCount(domains)} />
+          <StatCard label="Emails" value={pageCount(emails)} />
         </section>
 
-        <Section title="Domains" hint="Copy a domainId into BREW_DOMAIN_ID in .env.local">
+        {(domains.pagination.hasMore || emails.pagination.hasMore || audiences.pagination.hasMore) && (
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            This overview shows the first page of each list. A + means there are more results in Brew.
+          </p>
+        )}
+
+        <Section title="Sendable marketing domains" hint="Copy a domainId into BREW_DOMAIN_ID in .env.local">
           {domains.data.length === 0 ? (
-            <Empty>No verified domains yet.</Empty>
+            <Empty>Verify a marketing domain in Brew and enable sending to use it here.</Empty>
           ) : (
             <Table headers={['Domain', 'domainId']}>
               {domains.data.map((d) => (
