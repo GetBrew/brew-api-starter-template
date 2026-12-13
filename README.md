@@ -42,6 +42,10 @@ Keep credentials server-side and out of Git. Admin credentials protect
 those credentials are absent. Use HTTPS when deploying Basic authentication,
 or replace it with your application's session authentication.
 
+The admin overview lists only sendable marketing domains for the welcome email.
+Each list shows its first page. A + beside a count means there are more results
+in Brew. The contact count covers the whole brand.
+
 ## Request and retry behavior
 
 `POST /api/signup` requires `email`, `firstName`, `lastName`,
