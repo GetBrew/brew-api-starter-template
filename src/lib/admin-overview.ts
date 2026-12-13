@@ -3,7 +3,7 @@ import type { BrewClient } from '@brew.new/sdk'
 export async function getAdminOverview(brew: BrewClient) {
   const [domains, emails, count, audiences] = await Promise.all([
     brew.domains.list({ sendableOnly: true, sendingPurpose: 'marketing' }),
-    brew.emails.list(),
+    brew.emails.list({ status: 'ready' }),
     brew.contacts.count(),
     brew.audiences.list(),
   ])

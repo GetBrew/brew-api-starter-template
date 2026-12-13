@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { createBrewClient } from '@brew.new/sdk'
 import { getAdminOverview, pageCount } from '../src/lib/admin-overview'
 
-test('the welcome picker asks only for sendable marketing domains', async () => {
+test('the welcome picker lists only ready designs and sendable marketing domains', async () => {
   const requests: Array<URL> = []
   const brew = createBrewClient({
     apiKey: 'test-only',
@@ -25,6 +25,9 @@ test('the welcome picker asks only for sendable marketing domains', async () => 
   const overview = await getAdminOverview(brew)
   assert.equal(overview.count, 41)
   assert.equal(requests.length, 4)
+  const emails = requests.find((url) => url.pathname === '/api/v1/emails')
+  assert.ok(emails)
+  assert.equal(emails.searchParams.get('status'), 'ready')
   const domains = requests.find((url) => url.pathname === '/api/v1/domains')
   assert.ok(domains)
   assert.equal(domains.searchParams.get('sendableOnly'), 'true')

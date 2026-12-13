@@ -25,7 +25,7 @@ export default async function AdminPage() {
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <StatCard label="Total contacts" value={count.toLocaleString()} />
           <StatCard label="Sendable marketing domains" value={pageCount(domains)} />
-          <StatCard label="Emails" value={pageCount(emails)} />
+          <StatCard label="Ready designs" value={pageCount(emails)} />
         </section>
 
         {(domains.pagination.hasMore || emails.pagination.hasMore || audiences.pagination.hasMore) && (
@@ -49,9 +49,9 @@ export default async function AdminPage() {
           )}
         </Section>
 
-        <Section title="Emails" hint="Choose a saved welcome design and configure BREW_WELCOME_EMAIL_ID.">
+        <Section title="Ready designs" hint="Choose a ready welcome design and configure BREW_WELCOME_EMAIL_ID.">
           {emails.data.length === 0 ? (
-            <Empty>No emails yet — create one in the Brew dashboard.</Empty>
+            <Empty>No ready designs yet. Create a design in Brew and wait for it to finish.</Empty>
           ) : (
             <Table headers={['Title', 'emailId']}>
               {emails.data.map((e) => (
